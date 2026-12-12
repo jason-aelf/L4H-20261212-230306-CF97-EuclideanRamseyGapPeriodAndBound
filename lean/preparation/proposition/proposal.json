@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Lemma 2.3. Let $p,M\\geq 2$ be integers. For all real numbers $u,v$, $G_{p,M}(u+p/2)=G_{p,M}(u)$ and $|G_{p,M}(u)-G_{p,M}(v)|\\leq\\left\\lfloor\\frac{(M-1)^{2}}{4}\\right\\rfloor|u-v|.$",
+      "id": "source-claim",
+      "lean_fragment": "def ramseyGapPeriodAndBound : Prop :=\n  ∀ p M : ℕ, 2 ≤ p → 2 ≤ M → ∀ u v : ℝ,\n    ramseyMaxGap p M (u+(p : ℝ)/2) = ramseyMaxGap p M u ∧\n      |ramseyMaxGap p M u - ramseyMaxGap p M v| ≤ (((M-1)^2/4 : ℕ) : ℝ) * |u-v|",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c5cce53ff0386896fdab7ad08d930e7a8f1f1fcc",
+  "reading": {
+    "en": {
+      "contribution": "The proposition freezes the stated conclusion and its applicable range.",
+      "credit": "The cited paper proves this statement using the methods at the given locator.",
+      "motivation": "Half-period and Lipschitz bound for the gap function.",
+      "statement": "The gap function has period half the circle circumference in its quadratic coefficient, and Lipschitz factor $\\lfloor(M-1)^2/4\\rfloor$.",
+      "title": "Half-period and Lipschitz bound for the gap function"
+    },
+    "zh": {
+      "contribution": "固定原文结论及其适用范围。",
+      "credit": "原论文在所列位置给出陈述与证明。",
+      "motivation": "间隙函数的半周期与利普希茨界。",
+      "statement": "间隙函数关于二次项系数的一个周期为半个圆周长度，利普希茨常数可取 $\\lfloor(M-1)^2/4\\rfloor$。",
+      "title": "间隙函数的半周期与利普希茨界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-230306-CF97-EuclideanRamseyGapPeriodAndBound",
+  "review_scope": {
+    "boundary_cases": "Check positive dimensions and lengths and the endpoints included by each exact source definition.",
+    "correspondence": {
+      "conclusion": "The gap function has period half the circle circumference in its quadratic coefficient, and Lipschitz factor $\\lfloor(M-1)^2/4\\rfloor$.",
+      "correspondence": "The frozen target is the closed declaration ramseyGapPeriodAndBound.",
+      "definitions": "Progressions are indexed by their finite length. Squared spacings and circular gaps are those in the cited section.",
+      "hypotheses": "Dimensions, lengths, coefficients and range restrictions are quantified explicitly in the proposition.",
+      "reviewer": "site-review-EkzAYIdrlN3Bza7bFHP7EbYDAnR4Cp7238kZPZuVj2k",
+      "scope": "Lemma 2.3, page 4",
+      "source_statement": "Lemma 2.3. Let $p,M\\geq 2$ be integers. For all real numbers $u,v$, $G_{p,M}(u+p/2)=G_{p,M}(u)$ and $|G_{p,M}(u)-G_{p,M}(v)|\\leq\\left\\lfloor\\frac{(M-1)^{2}}{4}\\right\\rfloor|u-v|.$"
+    },
+    "dependencies": "The admitted Mathlib real, finite-set and Euclidean-space definitions.",
+    "domains": "Dimensions, lengths, coefficients and range restrictions are quantified explicitly in the proposition.",
+    "nonvacuity": "The paper specifies nonempty input ranges for the displayed proposition.",
+    "preparer": "site-publication-c5cce53ff0386896fdab7ad08d930e7a8f1f1fcc",
+    "reviewer": "site-review-EkzAYIdrlN3Bza7bFHP7EbYDAnR4Cp7238kZPZuVj2k",
+    "source_sha256": "d839ca6fb7aa916a3f032e0dab7bec046b41a5e4e65c371a702c71bc82213513",
+    "target_digest": "cf9b496c404581bba08478d92a3377ee7df734fe27ccbc6a209f44a9758937b5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hei Chun Leung",
+      "Chi Hoi Yip"
+    ],
+    "locator": "Lemma 2.3, page 4",
+    "path": "README.md",
+    "prior_credit": "The cited paper proves this statement using the methods at the given locator.",
+    "revision": "c5cce53ff0386896fdab7ad08d930e7a8f1f1fcc",
+    "sha256": "d839ca6fb7aa916a3f032e0dab7bec046b41a5e4e65c371a702c71bc82213513"
+  },
+  "source_digest": "d839ca6fb7aa916a3f032e0dab7bec046b41a5e4e65c371a702c71bc82213513",
+  "sources": {
+    "README.md": {
+      "sha256": "d839ca6fb7aa916a3f032e0dab7bec046b41a5e4e65c371a702c71bc82213513"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def ramseyResidue (p x : ℝ) : ℝ := x - (⌊x/p⌋ : ℝ) * p\n\nnoncomputable def ramseyCircleGap (p : ℝ) (m : ℕ) (u β : ℝ) : ℝ := by\n  classical\n  let xs := ((Finset.range m).image fun k =>\n    ramseyResidue p (-u*(k : ℝ)^2-β*k)).sort (· ≤ ·)\n  let adjacent := (xs.zip xs.tail).map (fun pair => pair.2-pair.1)\n  exact (adjacent ++ [p + xs.headD 0 - xs.getLastD 0]).foldl max 0\n\nnoncomputable def ramseyMaxGap (p : ℝ) (m : ℕ) (u : ℝ) : ℝ :=\n  sSup (Set.range fun β : ℝ => ramseyCircleGap p m u β)\n\ndef ramseyGapPeriodAndBound : Prop :=\n  ∀ p M : ℕ, 2 ≤ p → 2 ≤ M → ∀ u v : ℝ,\n    ramseyMaxGap p M (u+(p : ℝ)/2) = ramseyMaxGap p M u ∧\n      |ramseyMaxGap p M u - ramseyMaxGap p M v| ≤ (((M-1)^2/4 : ℕ) : ℝ) * |u-v|\n\ndef wishpool_target_prop : Prop :=\n  ramseyGapPeriodAndBound\n",
+    "state": "preparing",
+    "target_digest": "cf9b496c404581bba08478d92a3377ee7df734fe27ccbc6a209f44a9758937b5"
+  },
+  "target_id": "proposition"
+}

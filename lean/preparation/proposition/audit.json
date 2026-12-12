@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length two the integer-part factor is zero and the gap maximized over the linear coefficient is constant at p.",
+      "clause": "source-claim",
+      "conclusion": "Adding half the modulus leaves the maximum gap invariant, and the difference of two values obeys the printed Lipschitz inequality.",
+      "definitions": "The function is the supremum over linear coefficients of the largest circular gap. Its half-period is in the quadratic coefficient.",
+      "dependencies": "It relies on the circle gap definition, integer parity of consecutive products and the supremum representation, with real absolute value.",
+      "hypotheses": "Both size lower bounds are explicit. The formula uses natural arithmetic for the integer-part constant and real absolute differences.",
+      "nonvacuity": "Length three gives Lipschitz factor one, so the target includes both the constant boundary and positive-bound instances.",
+      "quantifiers": "Every integer modulus and length at least two are covered, and both quadratic coefficients range over all reals.",
+      "scope_and_credit": "Leung and Yip prove the change-of-linear-coefficient comparison and the half-period identity in Lemma 2.3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "18d752f5f1f43701ac7c730e4ea516bdb261e7b11eaeccd36bfcd35ff4e86c19",
+  "repository": "lean4human/L4H-20261212-230306-CF97-EuclideanRamseyGapPeriodAndBound",
+  "reviewer_operation": "site-review-EkzAYIdrlN3Bza7bFHP7EbYDAnR4Cp7238kZPZuVj2k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 4 Lemma 2.3 and equations 9 and 10 specify the half-period and an integer-part Lipschitz constant. Natural division by four implements the printed floor.",
+  "source_digest": "d839ca6fb7aa916a3f032e0dab7bec046b41a5e4e65c371a702c71bc82213513",
+  "target_id": "proposition"
+}
