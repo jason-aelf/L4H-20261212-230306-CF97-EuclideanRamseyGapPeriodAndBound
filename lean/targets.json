@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-230306-CF97-EuclideanRamseyGapPeriodAndBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "The gap function has period half the circle circumference in its quadratic coefficient, and Lipschitz factor $\\lfloor(M-1)^2/4\\rfloor$.",
+          "title": "Half-period and Lipschitz bound for the gap function",
+          "value": "Half-period and Lipschitz bound for the gap function."
+        },
+        "zh": {
+          "statement": "间隙函数关于二次项系数的一个周期为半个圆周长度，利普希茨常数可取 $\\lfloor(M-1)^2/4\\rfloor$。",
+          "title": "间隙函数的半周期与利普希茨界",
+          "value": "间隙函数的半周期与利普希茨界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hei Chun Leung",
+          "Chi Hoi Yip"
+        ],
+        "locator": "Lemma 2.3, page 4",
+        "path": "README.md",
+        "prior_credit": "The cited paper proves this statement using the methods at the given locator.",
+        "revision": "c5cce53ff0386896fdab7ad08d930e7a8f1f1fcc",
+        "sha256": "d839ca6fb7aa916a3f032e0dab7bec046b41a5e4e65c371a702c71bc82213513"
+      },
+      "state": "preparing",
+      "target_digest": "cf9b496c404581bba08478d92a3377ee7df734fe27ccbc6a209f44a9758937b5"
+    }
+  }
 }
