@@ -24,6 +24,30 @@
           "value": "间隙函数的半周期与利普希茨界。"
         }
       },
+      "review": {
+        "boundary_cases": "Check positive dimensions and lengths and the endpoints included by each exact source definition.",
+        "correspondence": {
+          "conclusion": "The gap function has period half the circle circumference in its quadratic coefficient, and Lipschitz factor $\\lfloor(M-1)^2/4\\rfloor$.",
+          "correspondence": "The frozen target is the closed declaration ramseyGapPeriodAndBound.",
+          "definitions": "Progressions are indexed by their finite length. Squared spacings and circular gaps are those in the cited section.",
+          "hypotheses": "Dimensions, lengths, coefficients and range restrictions are quantified explicitly in the proposition.",
+          "reviewer": "site-review-EkzAYIdrlN3Bza7bFHP7EbYDAnR4Cp7238kZPZuVj2k",
+          "scope": "Lemma 2.3, page 4",
+          "source_statement": "Lemma 2.3. Let $p,M\\geq 2$ be integers. For all real numbers $u,v$, $G_{p,M}(u+p/2)=G_{p,M}(u)$ and $|G_{p,M}(u)-G_{p,M}(v)|\\leq\\left\\lfloor\\frac{(M-1)^{2}}{4}\\right\\rfloor|u-v|.$"
+        },
+        "dependencies": "The admitted Mathlib real, finite-set and Euclidean-space definitions.",
+        "domains": "Dimensions, lengths, coefficients and range restrictions are quantified explicitly in the proposition.",
+        "evidence": {
+          "audit_sha256": "1f5353c73ab51d3a05b73a2fd0957277abeecc55106fa14356bb4e733c3641ae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "18d752f5f1f43701ac7c730e4ea516bdb261e7b11eaeccd36bfcd35ff4e86c19"
+        },
+        "nonvacuity": "The paper specifies nonempty input ranges for the displayed proposition.",
+        "preparer": "site-publication-c5cce53ff0386896fdab7ad08d930e7a8f1f1fcc",
+        "reviewer": "site-review-EkzAYIdrlN3Bza7bFHP7EbYDAnR4Cp7238kZPZuVj2k",
+        "source_sha256": "d839ca6fb7aa916a3f032e0dab7bec046b41a5e4e65c371a702c71bc82213513",
+        "target_digest": "cf9b496c404581bba08478d92a3377ee7df734fe27ccbc6a209f44a9758937b5"
+      },
       "source": {
         "authors": [
           "Hei Chun Leung",
@@ -35,7 +59,7 @@
         "revision": "c5cce53ff0386896fdab7ad08d930e7a8f1f1fcc",
         "sha256": "d839ca6fb7aa916a3f032e0dab7bec046b41a5e4e65c371a702c71bc82213513"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf9b496c404581bba08478d92a3377ee7df734fe27ccbc6a209f44a9758937b5"
     }
   }
